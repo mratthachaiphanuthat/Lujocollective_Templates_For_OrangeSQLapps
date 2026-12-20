@@ -1,8 +1,19 @@
 {% extends "core/base.html" %}
 {% block content %}
-{% for post in posts %}
-  <article><h2><a href="{% url 'detail' post.slug %}">{{ post.title }}</a></h2><p>{{ post.body|truncatewords:40 }}</p></article>
-{% empty %}
-  <p>OrangeSQL is running. Sign in at <a href="/admin/">/admin/</a> to write your first post.</p>
-{% endfor %}
+<section class="prose">
+  <img src="/media/lujo/hp21.png" alt="LUJO Collective">
+  <h1>Lujo</h1>
+  <p><em>(spanish) /loo-hoh/ .adj – luxury, luxe, lushness</em></p>
+  <p>LUJO understands the financial responsibility and impact of design on our client’s investments. We analyze each project’s objectives, budgets, and brand identity as we endeavor into a design process. The outcome of our design exceeds all outward and internal objectives to create an end-product that achieves both brand’s success and budget target while being respectful to a project’s longevity and its operation.</p>
+  <p>As a testimony, LUJO continues to partner with clients with renowned brands and various scales to successfully execute design projects that combine a thoughtful aesthetic, brand-strengthening while being financially viable.</p>
+  <h2>Your Dream Space</h2>
+  <p>LUJO curates bespoke built environments to enhance an immersive luxe living in lifestyle projects and the most sought-after hospitality, conceptual retail, workplace and high-end residential.</p>
+  <p><a href="/our-portfolio/">See our work →</a></p>
+</section>
+{% if posts %}
+<section class="prose">
+  <h2>Journal</h2>
+  {% for post in posts %}<h3><a href="{% url 'detail' post.slug %}">{{ post.title }}</a></h3>{% endfor %}
+</section>
+{% endif %}
 {% endblock %}

@@ -1,3 +1,9 @@
 {% extends "core/base.html" %}
-{% block title %}{{ post.title }} · {{ site_name }}{% endblock %}
-{% block content %}<article><h1>{{ post.title }}</h1>{{ post.body|linebreaks }}</article>{% endblock %}
+{% block title %}{{ post.title }} · LUJO Collective{% endblock %}
+{% block content %}
+<article class="prose">
+  <h1>{{ post.title }}</h1>
+  {# Bodies imported from this repo are cleaned HTML; posts typed in the admin are plain text. #}
+  {% if "<" in post.body %}{{ post.body|safe }}{% else %}{{ post.body|linebreaks }}{% endif %}
+</article>
+{% endblock %}
