@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="OrangeSQL, created by Mr. Atthachai Phanuthat">
+<title>{% block title %}{{ site_name }}{% endblock %}</title>
+<style>
+  body { margin:0; font:17px/1.6 system-ui, sans-serif; color:#1c1917; background:#fafaf9; }
+  header, main, footer { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem; }
+  header a { color:#ea580c; font-weight:700; font-size:1.3rem; text-decoration:none; }
+  article { border-bottom:1px solid #e7e5e4; padding:1rem 0; }
+  footer { color:#78716c; font-size:.85rem; }
+</style>
+</head>
+<body>
+<header><a href="/">{{ site_name }}</a></header>
+<main>{% block content %}{% endblock %}</main>
+<footer>Powered by OrangeSQL · Created by Mr. Atthachai Phanuthat</footer>
+</body>
+</html>

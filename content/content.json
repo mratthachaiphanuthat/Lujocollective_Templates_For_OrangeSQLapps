@@ -1,0 +1,18 @@
+[
+{
+  "model": "core.post",
+  "pk": 1,
+  "fields": {
+    "kind": "post",
+    "title": "Hello world! I am OrangeSQL",
+    "slug": "hello-world-i-am-orangesql",
+    "body": "muscles",
+    "status": "published",
+    "author": [
+      "Bo"
+    ],
+    "created": "2026-12-20T05:12:40.165Z",
+    "updated": "2026-12-20T05:12:40.165Z"
+  }
+}
+]
