@@ -1,9 +1,65 @@
 {% extends "core/base.html" %}
 {% block title %}{{ post.title }} · LUJO Collective{% endblock %}
+{% block body_class %}page page-{{ post.slug }}{% endblock %}
+{% block extra_css %}
+/* Page bodies. Pages imported from this repo use a few class names
+   (intro, band, cols, works, profile, team); plain posts get the .entry styles. */
+.entry { max-width:var(--wrap); margin:0 auto; padding:100px 1.5rem; }
+.entry > h2, .entry section > h2 { font-size:clamp(28px,4vw,42px); letter-spacing:2px; }
+.entry h3 { font-size:20px; letter-spacing:1px; margin-top:1.6em; }
+.entry h4 { font-size:18px; letter-spacing:1px; }
+.entry ul { padding-left:1.1rem; } .entry li { margin:.3rem 0; }
+.entry img { margin:0 0 30px; }
+.entry.plain { max-width:48rem; }
+
+/* full-bleed bands inside the body */
+.entry .band { margin:100px calc(50% - 50vw); padding:100px calc(50vw - 50% + 0px); }
+.entry .band:last-child { margin-bottom:-100px; }
+.entry .center, .entry .band > h2 { text-align:center; }
+
+.lead-img { width:100%; margin:0 0 60px; }
+.intro .big { margin-bottom:.2em; }
+
+.cols { display:grid; grid-template-columns:repeat(3,1fr); gap:50px; text-align:left; }
+.cols h3 { margin-top:0; padding-bottom:.8rem; border-bottom:1px solid #cfcfcf; }
+.cols ul { list-style:none; padding:0; } .cols li { padding:.4rem 0; }
+
+.works { display:grid; grid-template-columns:repeat(2,1fr); gap:30px; }
+.works figure { margin:0; position:relative; overflow:hidden; background:#eee; }
+.works img { width:100%; aspect-ratio:1/1; object-fit:cover; margin:0; transition:transform .8s; }
+.works figure:hover img { transform:scale(1.05); }
+.works figcaption { position:absolute; left:0; right:0; bottom:0; padding:28px 30px; color:#fff;
+  background:linear-gradient(transparent, rgba(0,0,0,.72)); font-size:20px; font-weight:700;
+  text-transform:uppercase; letter-spacing:1px; line-height:1.3; }
+.works figcaption small { display:block; font-size:13px; font-weight:400; color:#ddd; margin-top:.3rem; }
+
+.team { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:40px; }
+.team a { display:block; background:#fff; padding:40px; border:1px solid var(--line); transition:border-color .3s; }
+.team a:hover { border-color:var(--ink); color:var(--ink); }
+.team strong { display:block; font-size:20px; text-transform:uppercase; letter-spacing:1px; color:var(--ink); line-height:1.3; }
+
+.profile { display:grid; grid-template-columns:340px 1fr; gap:70px; align-items:start; }
+.profile aside { background:var(--band); padding:40px; position:sticky; top:calc(var(--header) + 30px); }
+.profile aside h2 { font-size:24px; letter-spacing:1px; margin-bottom:.4rem; }
+.profile aside ul { list-style:none; padding:0; margin:1.4rem 0 0; font-size:15px; }
+.profile aside li { padding:.5rem 0; border-top:1px solid #d6d6d6; }
+.profile .quote { font-size:24px; font-weight:300; color:var(--ink); text-transform:uppercase; letter-spacing:2px; }
+
+@media (max-width:860px) {
+  .entry { padding:60px 1.5rem; }
+  .entry .band { margin:60px calc(50% - 50vw); padding:60px calc(50vw - 50% + 0px); }
+  .entry .band:last-child { margin-bottom:-60px; }
+  .cols, .works, .team, .profile { grid-template-columns:1fr; gap:30px; }
+  .profile aside { position:static; }
+}
+{% endblock %}
+
 {% block content %}
-<article class="prose">
-  <h1>{{ post.title }}</h1>
-  {# Bodies imported from this repo are cleaned HTML; posts typed in the admin are plain text. #}
-  {% if "<" in post.body %}{{ post.body|safe }}{% else %}{{ post.body|linebreaks }}{% endif %}
-</article>
+<header class="banner" style="background-image:url(/media/lujo/{% if post.slug == "our-portfolio" %}hero-2{% elif post.slug == "craig-wora" or post.slug == "natalie-tiller" %}hero-3{% else %}hero-1{% endif %}.jpg)"><h1>{{ post.title }}</h1></header>
+{# Bodies imported from this repo are cleaned HTML; posts typed in the admin are plain text. #}
+{% if "<" in post.body %}
+<article class="entry">{{ post.body|safe }}</article>
+{% else %}
+<article class="entry plain">{{ post.body|linebreaks }}</article>
+{% endif %}
 {% endblock %}

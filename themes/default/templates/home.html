@@ -1,19 +1,142 @@
 {% extends "core/base.html" %}
+{% block body_class %}home{% endblock %}
+{% block extra_css %}
+/* Hero slider */
+.hero { position:relative; height:calc(100vh - var(--header)); min-height:520px; max-height:900px; overflow:hidden; background:#111; }
+.slide { position:absolute; inset:0; background:center/cover no-repeat; opacity:0; transform:scale(1.06);
+  transition:opacity 1.2s ease, transform 7s ease; }
+.slide.on { opacity:1; transform:scale(1); }
+.slide .box { position:absolute; right:8%; top:50%; transform:translateY(-50%); width:min(520px,84%);
+  background:rgba(17,17,17,.72); color:#fff; padding:48px 52px; opacity:0; transition:opacity .8s .5s; }
+.slide.on .box { opacity:1; }
+.box .label { color:#cfcfcf; }
+.box h2 { color:#fff; font-size:clamp(26px,3.4vw,40px); font-weight:300; letter-spacing:3px; line-height:1.25; margin:.4rem 0 1.4rem; }
+.hero-nav { position:absolute; left:0; bottom:0; display:flex; z-index:3; }
+.hero-nav button { width:64px; height:64px; border:0; background:#fff; color:var(--ink); font-size:22px; cursor:pointer; }
+.hero-nav button + button { border-left:1px solid var(--line); }
+.hero-nav button:hover { background:var(--ink); color:#fff; }
+@media (max-width:700px) { .slide .box { right:auto; left:50%; transform:translate(-50%,-50%); padding:30px; } }
+
+/* Portfolio grid */
+.works { display:grid; grid-template-columns:repeat(2,1fr); gap:30px; }
+.work { position:relative; display:block; overflow:hidden; background:#eee; }
+.work img { width:100%; aspect-ratio:1/1; object-fit:cover; transition:transform .8s; }
+.work:hover img { transform:scale(1.05); }
+.work .cap { position:absolute; left:0; right:0; bottom:0; padding:28px 30px; color:#fff;
+  background:linear-gradient(transparent, rgba(0,0,0,.7)); }
+.work .cap h3 { color:#fff; font-size:20px; margin:0 0 .2rem; }
+.work .cap span { font-size:13px; text-transform:uppercase; letter-spacing:1px; color:#ddd; }
+@media (max-width:700px) { .works { grid-template-columns:1fr; } }
+
+/* Clients */
+.clients { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:30px 60px; }
+.clients img { height:64px; width:auto; filter:grayscale(1); opacity:.6; transition:opacity .3s; }
+.clients img:hover { opacity:1; }
+
+/* About */
+.about { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+@media (max-width:860px) { .about { grid-template-columns:1fr; gap:40px; } }
+
+/* Dream space */
+.dream { position:relative; padding:160px 0; color:#fff; text-align:center; background:#222 center/cover no-repeat; }
+.dream::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,.55); }
+.dream .wrap { position:relative; }
+.dream h2 { color:#fff; font-size:clamp(46px,9vw,110px); font-weight:300; letter-spacing:4px; margin-bottom:.4em; }
+.dream p { max-width:44rem; margin:0 auto 1.5rem; text-transform:uppercase; letter-spacing:.5px; color:#e6e6e6; }
+@media (max-width:860px) { .dream { padding:110px 0; } }
+
+/* Journal */
+.journal a { display:block; padding:1.1rem 0; border-bottom:1px solid var(--line); font-weight:600;
+  text-transform:uppercase; letter-spacing:1px; }
+{% endblock %}
+
 {% block content %}
-<section class="prose">
-  <img src="/media/lujo/hp21.png" alt="LUJO Collective">
-  <h1>Lujo</h1>
-  <p><em>(spanish) /loo-hoh/ .adj – luxury, luxe, lushness</em></p>
-  <p>LUJO understands the financial responsibility and impact of design on our client’s investments. We analyze each project’s objectives, budgets, and brand identity as we endeavor into a design process. The outcome of our design exceeds all outward and internal objectives to create an end-product that achieves both brand’s success and budget target while being respectful to a project’s longevity and its operation.</p>
-  <p>As a testimony, LUJO continues to partner with clients with renowned brands and various scales to successfully execute design projects that combine a thoughtful aesthetic, brand-strengthening while being financially viable.</p>
-  <h2>Your Dream Space</h2>
-  <p>LUJO curates bespoke built environments to enhance an immersive luxe living in lifestyle projects and the most sought-after hospitality, conceptual retail, workplace and high-end residential.</p>
-  <p><a href="/our-portfolio/">See our work →</a></p>
+<section class="hero" aria-label="Featured">
+  <div class="slide on" style="background-image:url(/media/lujo/hero-1.jpg)">
+    <div class="box"><span class="label">An elite collective</span><h2>Interior architecture &amp; design</h2><a class="btn light" href="/about-us/">Read more</a></div>
+  </div>
+  <div class="slide" style="background-image:url(/media/lujo/hero-2.jpg)">
+    <div class="box"><span class="label">Bespoke environments</span><h2>Progressively enhancing lifestyles</h2><a class="btn light" href="/our-portfolio/">Read more</a></div>
+  </div>
+  <div class="slide" style="background-image:url(/media/lujo/hero-3.jpg)">
+    <div class="box"><span class="label">Optimum approach to design</span><h2>Crafting immersive experiences</h2><a class="btn light" href="/about-us/">Read more</a></div>
+  </div>
+  <div class="hero-nav"><button type="button" data-go="-1" aria-label="Previous slide">&#8592;</button><button type="button" data-go="1" aria-label="Next slide">&#8594;</button></div>
 </section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="center"><span class="label">Our work</span><h2 class="title">Featured interiors</h2><div class="dots"></div></div>
+    <div class="works">
+      <a class="work" href="/our-portfolio/"><img src="/media/lujo/View_2-Market-720x720.jpg" alt="Fisher Island Market" loading="lazy"><div class="cap"><h3>Fisher Island Market</h3><span>Interior · Retail</span></div></a>
+      <a class="work" href="/our-portfolio/"><img src="/media/lujo/19201-720x720.jpg" alt="1920 Parker" loading="lazy"><div class="cap"><h3>1920 Parker</h3><span>Interior</span></div></a>
+      <a class="work" href="/our-portfolio/"><img src="/media/lujo/wain2-720x720.jpg" alt="Wainwright Residence" loading="lazy"><div class="cap"><h3>Wainwright Residence</h3><span>Interior</span></div></a>
+      <a class="work" href="/our-portfolio/"><img src="/media/lujo/regis2-720x720.jpg" alt="St. Regis Residence, Long Boat Key" loading="lazy"><div class="cap"><h3>St. Regis Residence, Long Boat Key, FL</h3><span>Interior</span></div></a>
+    </div>
+    <div class="center" style="margin-top:50px"><a class="btn" href="/our-portfolio/">View all work</a></div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap center">
+    <span class="label">Our clients</span><div class="dots"></div>
+    <div class="clients">
+      <img src="/media/lujo/clients/St-Regis-Hotels-and-Residences.png" alt="St. Regis Hotels and Residences" loading="lazy">
+      <img src="/media/lujo/clients/Rosewood-Hotels-Resorts.png" alt="Rosewood Hotels &amp; Resorts" loading="lazy">
+      <img src="/media/lujo/clients/Bahia-Beach-Development-Puerto-Rico.png" alt="Bahia Beach" loading="lazy">
+      <img src="/media/lujo/clients/CTF-Development.png" alt="CTF Development" loading="lazy">
+      <img src="/media/lujo/clients/Unicorp-Development-Orlanda-Florida.png" alt="Unicorp" loading="lazy">
+      <img src="/media/lujo/clients/Casa-Natal-Birth-Wellness-Center.png" alt="Casa Natal" loading="lazy">
+      <img src="/media/lujo/clients/PaperCulture.png" alt="Paper Culture" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap about">
+    <img src="/media/lujo/hp21.png" alt="LUJO interior" loading="lazy">
+    <div>
+      <span class="label">About us</span>
+      <h2 class="big">Lujo</h2>
+      <p class="em">(spanish) /loo-hoh/ .adj – luxury, luxe, lushness</p>
+      <p>LUJO understands the financial responsibility and impact of design on our client’s investments. We analyze each project’s objectives, budgets, and brand identity as we endeavor into a design process. The outcome of our design exceeds all outward and internal objectives to create an end-product that achieves both brand’s success and budget target while being respectful to a project’s longevity and its operation.</p>
+      <p>As a testimony, LUJO continues to partner with clients with renowned brands and various scales to successfully execute design projects that combine a thoughtful aesthetic, brand-strengthening while being financially viable.</p>
+      <a class="btn" href="/about-us/">Read more</a>
+    </div>
+  </div>
+</section>
+
+<section class="dream" style="background-image:url(/media/lujo/hero-3.jpg)">
+  <div class="wrap">
+    <h2>Your dream space</h2>
+    <p>LUJO curates bespoke built environments to enhance an immersive luxe living in lifestyle projects and the most sought-after hospitality, conceptual retail, workplace and high-end residential.</p>
+    <a class="btn light" href="#contact">Get in touch</a>
+  </div>
+</section>
+
 {% if posts %}
-<section class="prose">
-  <h2>Journal</h2>
-  {% for post in posts %}<h3><a href="{% url 'detail' post.slug %}">{{ post.title }}</a></h3>{% endfor %}
+<section class="section">
+  <div class="wrap journal" style="max-width:48rem">
+    <div class="center"><span class="label">Latest</span><h2 class="title">Journal</h2><div class="dots"></div></div>
+    {% for post in posts %}<a href="{% url 'detail' post.slug %}">{{ post.title }}</a>{% endfor %}
+  </div>
 </section>
 {% endif %}
+
+<script>
+/* Small slider: fades between slides every 6 s; arrows step through them. */
+(function () {
+  var slides = document.querySelectorAll(".hero .slide"), i = 0, timer;
+  function show(n) {
+    slides[i].classList.remove("on");
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add("on");
+  }
+  function start() { clearInterval(timer); timer = setInterval(function () { show(i + 1); }, 6000); }
+  document.querySelectorAll(".hero-nav button").forEach(function (b) {
+    b.addEventListener("click", function () { show(i + Number(b.dataset.go)); start(); });
+  });
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) start();
+})();
+</script>
 {% endblock %}
