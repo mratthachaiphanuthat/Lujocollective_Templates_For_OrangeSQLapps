@@ -56,10 +56,6 @@
 
 {% block content %}
 <header class="banner" style="background-image:url(/media/lujo/{% if post.slug == "our-portfolio" %}hero-2{% elif post.slug == "craig-wora" or post.slug == "natalie-tiller" %}hero-3{% else %}hero-1{% endif %}.jpg)"><h1>{{ post.title }}</h1></header>
-{# Bodies imported from this repo are cleaned HTML; posts typed in the admin are plain text. #}
-{% if "<" in post.body %}
-<article class="entry">{{ post.body|safe }}</article>
-{% else %}
-<article class="entry plain">{{ post.body|linebreaks }}</article>
-{% endif %}
+{# post.body_html: imported pages as HTML; admin text as safe paragraphs with uploaded images. #}
+<article class="entry{% if not post.is_built %} plain{% endif %}">{{ post.body_html }}</article>
 {% endblock %}
